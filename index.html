@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暗記用問題演習アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>暗記用問題演習</h1>
+    </header>
+
+    <main class="app-main">
+      <!-- スタート画面 -->
+      <section id="screen-start" class="screen is-active">
+        <div class="card">
+          <h2>問題を読み込む</h2>
+          <p class="lead">問題データ（JSON）をアップロードして演習を始めましょう。</p>
+
+          <label class="file-label" for="file-input">
+            <span class="file-label__btn">ファイルを選択</span>
+            <span id="file-name" class="file-label__name">選択されていません</span>
+          </label>
+          <input id="file-input" type="file" accept=".json,application/json" hidden />
+
+          <div id="load-info" class="load-info" hidden></div>
+          <div id="load-error" class="error" hidden></div>
+
+          <div class="options" id="options-block" hidden>
+            <label class="checkbox">
+              <input type="checkbox" id="flash-toggle" checked />
+              <span>演習中に flash（ヒント）を表示する</span>
+            </label>
+          </div>
+
+          <button id="start-btn" class="btn btn-primary" disabled>演習を開始</button>
+        </div>
+
+        <div class="card help">
+          <h3>JSONフォーマット</h3>
+          <pre><code>{
+  "title": "タイトル",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "fill_blank",
+      "question": "(   )は...である。",
+      "answer": "答え",
+      "acceptable_answers": ["答え", "answer"],
+      "flash": "覚えるための補足"
+    },
+    {
+      "id": "q002",
+      "type": "choice",
+      "question": "正しいものは？",
+      "choices": ["A", "B", "C"],
+      "answer": "B",
+      "flash": "..."
+    }
+  ]
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- flash画面 -->
+      <section id="screen-flash" class="screen">
+        <div class="card flash-card">
+          <p class="flash-label">FLASH</p>
+          <div id="flash-content" class="flash-content"></div>
+          <div class="flash-bar"><span id="flash-bar-fill"></span></div>
+        </div>
+      </section>
+
+      <!-- 問題画面 -->
+      <section id="screen-quiz" class="screen">
+        <div class="card">
+          <div class="quiz-meta">
+            <span id="progress" class="progress"></span>
+          </div>
+          <p id="question-text" class="question-text"></p>
+
+          <div id="choices" class="choices" hidden></div>
+
+          <form id="fill-form" class="fill-form" hidden>
+            <input id="fill-input" type="text" class="fill-input" autocomplete="off"
+                   placeholder="解答を入力" />
+          </form>
+
+          <button id="submit-btn" class="btn btn-primary">解答する</button>
+
+          <div id="result" class="result" hidden>
+            <p id="result-judge" class="result-judge"></p>
+            <p class="result-line"><span class="result-key">正解</span><span id="result-answer"></span></p>
+            <button id="next-btn" class="btn btn-primary">次へ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="screen-summary" class="screen">
+        <div class="card">
+          <h2>結果</h2>
+          <div class="summary-stats">
+            <div class="stat">
+              <span id="stat-correct" class="stat-num"></span>
+              <span class="stat-label">正答数</span>
+            </div>
+            <div class="stat">
+              <span id="stat-rate" class="stat-num"></span>
+              <span class="stat-label">正答率</span>
+            </div>
+          </div>
+
+          <div id="wrong-block">
+            <h3>間違えた問題</h3>
+            <ul id="wrong-list" class="wrong-list"></ul>
+          </div>
+
+          <div class="summary-actions">
+            <button id="retry-btn" class="btn btn-primary">もう一度（同じ問題）</button>
+            <button id="home-btn" class="btn btn-secondary">最初に戻る</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

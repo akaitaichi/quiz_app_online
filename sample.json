@@ -1,0 +1,29 @@
+{
+  "title": "免疫チェックポイント阻害薬",
+  "questions": [
+    {
+      "id": "q001",
+      "type": "fill_blank",
+      "question": "(   )はヒト型抗CTLA-4モノクローナル抗体である。",
+      "answer": "イピリムマブ",
+      "acceptable_answers": ["イピリムマブ", "ipilimumab"],
+      "flash": "ニボルマブ: ヒト型抗PD-1モノクローナル抗体\nアテゾリズマブ: ヒト型抗PD-L1モノクローナル抗体\nイピリムマブ: ヒト型抗CTLA-4モノクローナル抗体"
+    },
+    {
+      "id": "q002",
+      "type": "choice",
+      "question": "抗PD-1抗体はどれか。",
+      "choices": ["ニボルマブ", "アテゾリズマブ", "イピリムマブ", "ベバシズマブ"],
+      "answer": "ニボルマブ",
+      "flash": "ニボルマブ・ペムブロリズマブ: 抗PD-1\nアテゾリズマブ・デュルバルマブ: 抗PD-L1\nイピリムマブ: 抗CTLA-4"
+    },
+    {
+      "id": "q003",
+      "type": "fill_blank",
+      "question": "免疫チェックポイント阻害薬に特徴的な副作用を総称して(   )という。",
+      "answer": "irAE",
+      "acceptable_answers": ["irAE", "免疫関連有害事象", "immune-related adverse events"],
+      "flash": "irAE = immune-related Adverse Events（免疫関連有害事象）\n甲状腺機能障害・大腸炎・間質性肺炎・1型糖尿病など。"
+    }
+  ]
+}
