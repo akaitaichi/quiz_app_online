@@ -75,11 +75,11 @@ function normalize(str) {
     .toLowerCase();
 }
 
-// flash表示時間(ms)を文字数から算出：1〜5秒
+// flash表示時間(ms)を文字数から算出：2〜10秒（従来の倍）
 function flashDuration(text) {
   const len = String(text).length;
-  // 約20文字/秒で読む想定、下限1秒・上限5秒
-  const sec = Math.min(5, Math.max(1, Math.ceil(len / 20)));
+  // 約20文字/秒で読む想定、下限1秒・上限5秒 → 倍にして 2〜10秒
+  const sec = Math.min(5, Math.max(1, Math.ceil(len / 20))) * 2;
   return sec * 1000;
 }
 
